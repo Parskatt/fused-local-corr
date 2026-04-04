@@ -17,6 +17,21 @@ from torch.utils.cpp_extension import (
 )
 
 library_name = "local_corr"
+release_series = "0.3"
+
+
+def get_package_metadata():
+    torch_version = os.getenv("FUSED_LOCAL_CORR_TORCH_VERSION")
+    dependencies = ["torch", "numpy"]
+    version = f"{release_series}.0"
+
+    if torch_version:
+        release = torch_version.split("+", 1)[0]
+        major, minor, *_ = release.split(".")
+        version = f"{release_series}.{major}{minor}"
+        dependencies[0] = f"torch=={release}"
+
+    return version, dependencies
 
 
 def get_extensions():
@@ -69,7 +84,12 @@ def get_extensions():
     return ext_modules
 
 
+version, install_requires = get_package_metadata()
+
+
 setup(
+    version=version,
+    install_requires=install_requires,
     packages=find_packages(),
     ext_modules=get_extensions(),
     cmdclass={"build_ext": BuildExtension},

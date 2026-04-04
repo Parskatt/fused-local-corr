@@ -1,6 +1,6 @@
 [project]
 name = "fused-local-corr"
-version = "0.2.4"
+dynamic = ["version", "dependencies"]
 description = "Fused Local Correlation in PyTorch"
 readme = { file = "README.md", content-type = "text/markdown" }
 license = { file = "LICENSE" }
@@ -9,10 +9,6 @@ authors = [
 ]
 
 requires-python = ">=3.9"
-dependencies = [
-    "torch",
-    "numpy",
-]
 [build-system]
 requires = [
     "setuptools",
